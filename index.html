@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMA Garuda Nusantara - Cerdas, Berkarakter, & Berprestasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            800: '#0c4a6e',
+                            900: '#0a3651',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #0284c7;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <div class="bg-brand-900 text-slate-200 text-xs py-2 px-4 border-b border-brand-800 hidden md:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-phone text-gold-400"></i> (021) 7892-1043</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-envelope text-gold-400"></i> info@smagarudanusantara.sch.id</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-gold-400"></i> Jl. Pendidikan No. 45, Jakarta Selatan</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="bg-gold-500 text-brand-900 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider">PPDB 2026/2027 DIBUKA</span>
+                <div class="flex items-center space-x-3 text-sm">
+                    <a href="#" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-gradient-to-tr from-brand-700 to-brand-500 rounded-xl flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight text-slate-900 block leading-none">SMA GARUDA</span>
+                        <span class="text-xs font-semibold text-brand-600 tracking-widest uppercase">Nusantara Jakarta</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-700">
+                    <a href="#home" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-brand-600">Beranda</a>
+                    <a href="#profil" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent">Profil</a>
+                    <a href="#program" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent">Program</a>
+                    <a href="#fasilitas" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent">Fasilitas</a>
+                    <a href="#ekstrakulikuler" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent">Eskul</a>
+                    <a href="#berita" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent">Berita</a>
+                    <a href="#kontak" class="hover:text-brand-600 transition-colors py-2 border-b-2 border-transparent">Kontak</a>
+                </nav>
+
+                <!-- CTA & Actions -->
+                <div class="hidden sm:flex items-center space-x-3">
+                    <button onclick="openPpdbModal()" class="bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-brand-600/30 hover:shadow-xl transition-all duration-300 flex items-center gap-2 group transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-paper-plane text-xs group-hover:translate-x-0.5 transition-transform"></i>
+                        <span>Daftar PPDB</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="block py-2 px-3 rounded-lg text-brand-600 font-semibold bg-brand-50">Beranda</a>
+            <a href="#profil" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Profil Sekolah</a>
+            <a href="#program" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Program Unggulan</a>
+            <a href="#fasilitas" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Fasilitas</a>
+            <a href="#ekstrakulikuler" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Ekstrakulikuler</a>
+            <a href="#berita" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Berita & Agenda</a>
+            <a href="#kontak" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Kontak</a>
+            <button onclick="openPpdbModal()" class="w-full text-center bg-brand-600 text-white font-bold py-3 rounded-xl shadow-md">
+                Daftar PPDB Online 2026
+            </button>
+        </div>
+    </header>
+
+    <section id="home" class="relative overflow-hidden bg-slate-900 text-white min-h-[640px] flex items-center">
+        <!-- Background Overlay Image -->
+        <div class="absolute inset-0 z-0 opacity-40 mix-blend-multiply bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1600&auto=format&fit=crop');"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-900/90 via-slate-900/80 to-transparent z-10"></div>
+        
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 text-gold-400 text-sm font-semibold">
+                        <i class="fa-solid fa-award"></i> Akreditasi A (Unggul) • Sekolah Penggerak Nasional
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Mewujudkan Generasi <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">Unggul, Kreatif,</span> & Berkarakter
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        SMA Garuda Nusantara berkomitmen memberikan pendidikan holistic berstandar internasional dengan mengintegrasikan teknologi modern, kurikulum berwawasan global, dan penanaman akhlak mulia.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <button onclick="openPpdbModal()" class="bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-600 hover:to-amber-700 text-slate-950 font-bold px-7 py-3.5 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center gap-3">
+                            <span>Pendaftaran Siswa Baru</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="#profil" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-xl border border-white/30 backdrop-blur-sm transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-play text-xs text-gold-400"></i> Video Profil
+                        </a>
+                    </div>
+
+                    <!-- Quick Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10">
+                        <div>
+                            <p class="text-2xl lg:text-3xl font-extrabold text-white">100%</p>
+                            <p class="text-xs text-slate-400 font-medium">Kelulusan PTN & Luar Negeri</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl lg:text-3xl font-extrabold text-gold-400">45+</p>
+                            <p class="text-xs text-slate-400 font-medium">Prestasi Nasional 2025</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl lg:text-3xl font-extrabold text-white">24</p>
+                            <p class="text-xs text-slate-400 font-medium">Ekstrakulikuler Aktif</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Card Illustration / Quick PPDB Status -->
+                <div class="lg:col-span-5 hidden lg:block">
+                    <div class="relative">
+                        <div class="glass-card rounded-2xl p-6 shadow-2xl text-slate-800 space-y-4 transform rotate-1 hover:rotate-0 transition-transform duration-500">
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center font-bold">
+                                        <i class="fa-solid fa-calendar-check text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-900 text-sm">PPDB Gelombang I</h4>
+                                        <p class="text-xs text-slate-500">Tahun Ajaran 2026/2027</p>
+                                    </div>
+                                </div>
+                                <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">Sisa Kuota: 32</span>
+                            </div>
+
+                            <div class="space-y-3 text-xs">
+                                <div class="flex justify-between py-1">
+                                    <span class="text-slate-500">Jalur Pendaftaran:</span>
+                                    <span class="font-semibold text-slate-800">Prestasi, Zonasi, Reguler</span>
+                                </div>
+                                <div class="flex justify-between py-1">
+                                    <span class="text-slate-500">Batas Gelombang 1:</span>
+                                    <span class="font-semibold text-brand-600">30 April 2026</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2">
+                                    <div class="bg-brand-600 h-2 rounded-full" style="width: 78%"></div>
+                                </div>
+                            </div>
+
+                            <button onclick="openPpdbModal()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 rounded-lg text-sm transition-colors text-center block">
+                                Isi Formulir Pendaftaran
+                            </button>
+                        </div>
+
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-3 border border-slate-100 animate-float">
+                            <div class="w-12 h-12 bg-gold-400 rounded-full flex items-center justify-center text-brand-900 font-extrabold text-xl">
+                                <i class="fa-solid fa-medal"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Peringkat #1</p>
+                                <p class="text-sm font-bold text-slate-900">SMA Terbaik Jakarta Selatan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="profil" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Image & Accent -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="aspect-square rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop" alt="Kepala Sekolah" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 bg-brand-900 text-white p-6 rounded-2xl shadow-xl max-w-xs hidden sm:block">
+                            <p class="text-gold-400 font-bold text-lg mb-1">DR. H. Bambang Hartono, M.Pd</p>
+                            <p class="text-xs text-slate-300">Kepala Sekolah SMA Garuda Nusantara</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-block bg-brand-50 text-brand-700 font-bold text-xs px-3 py-1.5 rounded-lg uppercase tracking-wider">
+                        Sambutan Kepala Sekolah
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                        Mendidik dengan Hati, Menyiapkan Pemimpin Masa Depan
+                    </h2>
+                    <blockquote class="text-slate-600 italic border-l-4 border-brand-500 pl-4 py-1 text-base sm:text-lg">
+                        "Pendidikan bukan sekadar mengisi wadah dengan informasi, melainkan menyalakan api kreativitas, pemikiran kritis, dan empati sosial pada diri setiap peserta didik."
+                    </blockquote>
+                    <p class="text-slate-600 leading-relaxed">
+                        Selamat datang di portal resmi SMA Garuda Nusantara. Kami bangga dapat menjadi mitra terpercaya orang tua dalam membimbing generasi muda Indonesia. Dengan dukungan fasilitas pembelajaran berbasis digital, tenaga pengajar berkualifikasi Magister & Doktor, serta suasana belajar yang inklusif, kami memastikan setiap siswa mampu menemukan potensi terbaiknya.
+                    </p>
+
+                    <!-- Vision Mission Tabs -->
+                    <div class="pt-4">
+                        <div class="flex border-b border-slate-200 gap-6 text-sm font-bold">
+                            <button onclick="switchTab('visi')" id="btn-visi" class="pb-3 text-brand-600 border-b-2 border-brand-600 font-bold">Visi Sekolah</button>
+                            <button onclick="switchTab('misi')" id="btn-misi" class="pb-3 text-slate-500 border-b-2 border-transparent hover:text-slate-800">Misi Utama</button>
+                            <button onclick="switchTab('nilai')" id="btn-nilai" class="pb-3 text-slate-500 border-b-2 border-transparent hover:text-slate-800">Nilai Karakter</button>
+                        </div>
+                        <div class="py-4 text-slate-600 text-sm leading-relaxed">
+                            <div id="tab-visi" class="tab-content">
+                                "Menjadi lembaga pendidikan unggulan bereputasi global yang melahirkan generasi beriman, cerdas berteknologi, dan berjiwa kepemimpinan pada tahun 2030."
+                            </div>
+                            <div id="tab-misi" class="tab-content hidden space-y-2">
+                                <p><i class="fa-solid fa-check text-brand-600 mr-2"></i> Menyelenggarakan pembelajaran berbasis Kurikulum Merdeka Terintegrasi International Baccalaureate.</p>
+                                <p><i class="fa-solid fa-check text-brand-600 mr-2"></i> Mengembangkan iklim riset, inovasi STEM, dan kewirausahaan sejak dini.</p>
+                                <p><i class="fa-solid fa-check text-brand-600 mr-2"></i> Membentuk karakter siswa berlandaskan Pancasila dan kearifan lokal.</p>
+                            </div>
+                            <div id="tab-nilai" class="tab-content hidden flex gap-4 pt-2">
+                                <span class="bg-slate-100 px-3 py-1.5 rounded-lg font-semibold text-slate-700">Integritas</span>
+                                <span class="bg-slate-100 px-3 py-1.5 rounded-lg font-semibold text-slate-700">Inovasi</span>
+                                <span class="bg-slate-100 px-3 py-1.5 rounded-lg font-semibold text-slate-700">Kolaborasi</span>
+                                <span class="bg-slate-100 px-3 py-1.5 rounded-lg font-semibold text-slate-700">Empati</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="program" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-600 font-bold text-xs uppercase tracking-widest bg-brand-100 px-3 py-1 rounded-full">Kurikulum & Akademik</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Program Pembelajaran Unggulan</h2>
+                <p class="text-slate-600">Dirancang khusus untuk membekali siswa dengan keterampilan abad 21 dan kesiapan memasuki perguruan tinggi ternama dunia.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Program Card 1 -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-blue-50 text-brand-600 rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Class of STEM & AI</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Program kekhususan pemrograman, robotika, analisis data, serta sains terapan bekerja sama dengan universitas teknologi terkemuka.
+                    </p>
+                    <ul class="space-y-2 text-xs font-semibold text-slate-700 mb-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Lab IoT & Robotik Modern</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Sertifikasi Coding Python & Web</li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center gap-2 text-brand-600 font-bold text-sm hover:gap-3 transition-all">
+                        Selengkapnya <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Program Card 2 -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Bilingual Global Class</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Pengantar Bahasa Inggris dan Mandarin untuk persiapan studi ke luar negeri, persiapan IELTS, TOEFL, dan program pertukaran pelajar.
+                    </p>
+                    <ul class="space-y-2 text-xs font-semibold text-slate-700 mb-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Native Speaker Teachers</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Overseas Immersion Program</li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center gap-2 text-amber-600 font-bold text-sm hover:gap-3 transition-all">
+                        Selengkapnya <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Program Card 3 -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Leadership & Entrepreneur</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Pembentukan jiwa kepemimpinan, public speaking, manajemen proyek, dan simulasi bisnis muda melalui program Student Company.
+                    </p>
+                    <ul class="space-y-2 text-xs font-semibold text-slate-700 mb-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Mentoring CEO & Praktisi</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Business Plan Exhibition</li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center gap-2 text-emerald-600 font-bold text-sm hover:gap-3 transition-all">
+                        Selengkapnya <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fasilitas" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brand-600 font-bold text-xs uppercase tracking-widest bg-brand-100 px-3 py-1 rounded-full">Sarana & Prasarana</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Fasilitas Standar Internasional</h2>
+                </div>
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="facility-filters">
+                    <button onclick="filterFacility('all')" class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white filter-btn active">Semua</button>
+                    <button onclick="filterFacility('akademik')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 filter-btn">Akademik</button>
+                    <button onclick="filterFacility('olahraga')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 filter-btn">Olahraga</button>
+                    <button onclick="filterFacility('seni')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 filter-btn">Seni & Budaya</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="facility-grid">
+                <!-- Facility 1 -->
+                <div class="facility-item akademik group relative rounded-2xl overflow-hidden shadow-md h-64 bg-slate-100 cursor-pointer" onclick="openLightbox('Perpustakaan Digital Hub', 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=800&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Perpustakaan">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-[10px] bg-brand-500 font-bold px-2 py-0.5 rounded uppercase">Akademik</span>
+                        <h4 class="font-bold text-lg mt-1">Perpustakaan Digital Hub</h4>
+                        <p class="text-xs text-slate-300">Akses e-book 50,000+ judul & ruang diskusi ac</p>
+                    </div>
+                </div>
+
+                <!-- Facility 2 -->
+                <div class="facility-item akademik group relative rounded-2xl overflow-hidden shadow-md h-64 bg-slate-100 cursor-pointer" onclick="openLightbox('Laboratorium Komputer & AI', 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Lab Komputer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-[10px] bg-brand-500 font-bold px-2 py-0.5 rounded uppercase">Akademik</span>
+                        <h4 class="font-bold text-lg mt-1">Lab Komputer & AI</h4>
+                        <p class="text-xs text-slate-300">PC high-spec dengan koneksi Gigabit Fiber</p>
+                    </div>
+                </div>
+
+                <!-- Facility 3 -->
+                <div class="facility-item olahraga group relative rounded-2xl overflow-hidden shadow-md h-64 bg-slate-100 cursor-pointer" onclick="openLightbox('GOR Indoor & Basket', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Lap Basket">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-[10px] bg-emerald-500 font-bold px-2 py-0.5 rounded uppercase">Olahraga</span>
+                        <h4 class="font-bold text-lg mt-1">GOR & Lapangan Basket</h4>
+                        <p class="text-xs text-slate-300">Standar FIBA lantai kayu parquet & sistem pencahayaan LED</p>
+                    </div>
+                </div>
+
+                <!-- Facility 4 -->
+                <div class="facility-item seni group relative rounded-2xl overflow-hidden shadow-md h-64 bg-slate-100 cursor-pointer" onclick="openLightbox('Auditorium & Teater', 'https://images.unsplash.com/photo-1469488865564-c2de10f69f96?q=80&w=800&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1469488865564-c2de10f69f96?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Auditorium">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-[10px] bg-purple-500 font-bold px-2 py-0.5 rounded uppercase">Seni & Budaya</span>
+                        <h4 class="font-bold text-lg mt-1">Auditorium Utama</h4>
+                        <p class="text-xs text-slate-300">Kapasitas 1000 penonton dengan akustik profesional</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ekstrakulikuler" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-gold-400 font-bold text-xs uppercase tracking-widest bg-white/10 px-3 py-1 rounded-full">Minat & Bakat</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Kegiatan Ekstrakulikuler</h2>
+                <p class="text-slate-400">Wadah pengembangan potensi kepemimpinan, kreativitas, dan ketangkasan fisik siswa.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 text-center hover:bg-brand-600 transition-all duration-300 group cursor-pointer">
+                    <div class="w-12 h-12 mx-auto bg-slate-700 rounded-xl flex items-center justify-center text-gold-400 group-hover:bg-white group-hover:text-brand-600 text-xl font-bold mb-3 transition-colors">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h4 class="font-bold text-sm">Robotik & Coding</h4>
+                    <p class="text-[11px] text-slate-400 group-hover:text-slate-100 mt-1">Juara 1 National STEM 2025</p>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 text-center hover:bg-brand-600 transition-all duration-300 group cursor-pointer">
+                    <div class="w-12 h-12 mx-auto bg-slate-700 rounded-xl flex items-center justify-center text-gold-400 group-hover:bg-white group-hover:text-brand-600 text-xl font-bold mb-3 transition-colors">
+                        <i class="fa-solid fa-basketball"></i>
+                    </div>
+                    <h4 class="font-bold text-sm">Garuda Basketball</h4>
+                    <p class="text-[11px] text-slate-400 group-hover:text-slate-100 mt-1">Tim DBL Jakarta</p>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 text-center hover:bg-brand-600 transition-all duration-300 group cursor-pointer">
+                    <div class="w-12 h-12 mx-auto bg-slate-700 rounded-xl flex items-center justify-center text-gold-400 group-hover:bg-white group-hover:text-brand-600 text-xl font-bold mb-3 transition-colors">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <h4 class="font-bold text-sm">Orkestra & Band</h4>
+                    <p class="text-[11px] text-slate-400 group-hover:text-slate-100 mt-1">Seni Musik</p>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 text-center hover:bg-brand-600 transition-all duration-300 group cursor-pointer">
+                    <div class="w-12 h-12 mx-auto bg-slate-700 rounded-xl flex items-center justify-center text-gold-400 group-hover:bg-white group-hover:text-brand-600 text-xl font-bold mb-3 transition-colors">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h4 class="font-bold text-sm">English Debate</h4>
+                    <p class="text-[11px] text-slate-400 group-hover:text-slate-100 mt-1">NSDC Representative</p>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 text-center hover:bg-brand-600 transition-all duration-300 group cursor-pointer">
+                    <div class="w-12 h-12 mx-auto bg-slate-700 rounded-xl flex items-center justify-center text-gold-400 group-hover:bg-white group-hover:text-brand-600 text-xl font-bold mb-3 transition-colors">
+                        <i class="fa-solid fa-campground"></i>
+                    </div>
+                    <h4 class="font-bold text-sm">Pramuka Garuda</h4>
+                    <p class="text-[11px] text-slate-400 group-hover:text-slate-100 mt-1">Kedisiplinan</p>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 text-center hover:bg-brand-600 transition-all duration-300 group cursor-pointer">
+                    <div class="w-12 h-12 mx-auto bg-slate-700 rounded-xl flex items-center justify-center text-gold-400 group-hover:bg-white group-hover:text-brand-600 text-xl font-bold mb-3 transition-colors">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h4 class="font-bold text-sm">Fotografi & Film</h4>
+                    <p class="text-[11px] text-slate-400 group-hover:text-slate-100 mt-1">Multimedia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="berita" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                
+                <!-- Main News (8 Cols) -->
+                <div class="lg:col-span-8 space-y-8">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                        <div>
+                            <span class="text-brand-600 font-bold text-xs uppercase tracking-widest">Informasi Terbaru</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Berita & Artikel Kampus</h2>
+                        </div>
+                        <a href="#" class="text-brand-600 font-bold text-sm hover:underline flex items-center gap-1">Lihat Semua <i class="fa-solid fa-chevron-right text-xs"></i></a>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <!-- News Card 1 -->
+                        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+                            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=600&auto=format&fit=crop" class="w-full h-48 object-cover" alt="Berita 1">
+                            <div class="p-6 space-y-3">
+                                <div class="flex items-center text-xs text-slate-500 gap-3">
+                                    <span><i class="fa-regular fa-calendar text-brand-600 mr-1"></i> 12 Februari 2026</span>
+                                    <span><i class="fa-regular fa-user text-brand-600 mr-1"></i> Admin</span>
+                                </div>
+                                <h3 class="font-bold text-slate-900 text-lg line-clamp-2 hover:text-brand-600 cursor-pointer">
+                                    Tim Robotik Garuda Nusantara Meraih Juara 1 Olimpiade STEM Nasional 2026
+                                </h3>
+                                <p class="text-slate-600 text-xs line-clamp-3 leading-relaxed">
+                                    Siswa SMA Garuda Nusantara kembali mengharumkan nama sekolah di kancah nasional dalam kompetisi inovasi teknologi robotik...
+                                </p>
+                                <a href="#" class="text-brand-600 text-xs font-bold inline-block hover:underline">Baca Selengkapnya →</a>
+                            </div>
+                        </article>
+
+                        <!-- News Card 2 -->
+                        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+                            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=600&auto=format&fit=crop" class="w-full h-48 object-cover" alt="Berita 2">
+                            <div class="p-6 space-y-3">
+                                <div class="flex items-center text-xs text-slate-500 gap-3">
+                                    <span><i class="fa-regular fa-calendar text-brand-600 mr-1"></i> 08 Februari 2026</span>
+                                    <span><i class="fa-regular fa-user text-brand-600 mr-1"></i> Humas</span>
+                                </div>
+                                <h3 class="font-bold text-slate-900 text-lg line-clamp-2 hover:text-brand-600 cursor-pointer">
+                                    Pelaksanaan University Fair 2026: Menghadirkan 40+ PTN & Universitas Luar Negeri
+                                </h3>
+                                <p class="text-slate-600 text-xs line-clamp-3 leading-relaxed">
+                                    Kegiatan tahunan expo perguruan tinggi sukses digelar dengan antusiasme tinggi dari para siswa kelas XII dan orang tua...
+                                </p>
+                                <a href="#" class="text-brand-600 text-xs font-bold inline-block hover:underline">Baca Selengkapnya →</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Event Agenda & Announcements Sidebar (4 Cols) -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h3 class="font-extrabold text-slate-900 text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-days text-brand-600"></i> Agenda Kegiatan
+                            </h3>
+                            <span class="text-xs bg-brand-50 text-brand-600 px-2 py-0.5 rounded font-bold">2026</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Event Item 1 -->
+                            <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-slate-50 transition-colors">
+                                <div class="bg-brand-600 text-white rounded-xl p-2.5 text-center min-w-[52px]">
+                                    <span class="block text-xs font-semibold uppercase">MAR</span>
+                                    <span class="block text-lg font-black leading-none">15</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm hover:text-brand-600 cursor-pointer">Try Out SNBT & UTBK Mandiri</h4>
+                                    <p class="text-xs text-slate-500 mt-1"><i class="fa-regular fa-clock mr-1"></i> 07.30 - 12.00 WIB</p>
+                                </div>
+                            </div>
+
+                            <!-- Event Item 2 -->
+                            <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-slate-50 transition-colors">
+                                <div class="bg-gold-500 text-brand-900 rounded-xl p-2.5 text-center min-w-[52px]">
+                                    <span class="block text-xs font-semibold uppercase">APR</span>
+                                    <span class="block text-lg font-black leading-none">02</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm hover:text-brand-600 cursor-pointer">Garuda Art & Cultural Festival</h4>
+                                    <p class="text-xs text-slate-500 mt-1"><i class="fa-regular fa-clock mr-1"></i> Auditorium Utama</p>
+                                </div>
+                            </div>
+
+                            <!-- Event Item 3 -->
+                            <div class="flex items-start gap-4 p-3 rounded-xl hover:bg-slate-50 transition-colors">
+                                <div class="bg-slate-800 text-white rounded-xl p-2.5 text-center min-w-[52px]">
+                                    <span class="block text-xs font-semibold uppercase">MAY</span>
+                                    <span class="block text-lg font-black leading-none">20</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm hover:text-brand-600 cursor-pointer">Wisuda & Purnawiyata Angkatan XXIV</h4>
+                                    <p class="text-xs text-slate-500 mt-1"><i class="fa-regular fa-clock mr-1"></i> Hotel Grand Ballroom</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Download Brochure Button -->
+                        <div class="pt-2">
+                            <a href="#" onclick="alert('Mengunduh Brosur Digital SMA Garuda Nusantara PDF...')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-solid fa-file-pdf text-red-500"></i> Unduh Brosur Digital PPDB
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-600 font-bold text-xs uppercase tracking-widest bg-brand-100 px-3 py-1 rounded-full">Testimoni</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Apa Kata Alumni & Orang Tua?</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 relative">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm italic mb-6 leading-relaxed">
+                        "SMA Garuda Nusantara tidak hanya mengasah akademik saya hingga diterima di ITB, tetapi juga membentuk mental kepemimpinan dan jejaring relasi yang luar biasa."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-300 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Alumni">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Siti Rahmawati</h4>
+                            <p class="text-xs text-slate-500">Alumni 2024 - Teknik Informatika ITB</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 relative">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm italic mb-6 leading-relaxed">
+                        "Sebagai orang tua, saya merasa sangat tenang. Komunikasi guru sangat kooperatif dan perkembangan karakter anak saya berkembang pesat menjadi lebih mandiri."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-300 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Orang tua">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">H. Hendra Wijaya</h4>
+                            <p class="text-xs text-slate-500">Orang Tua Siswa Kelas XI STEM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 relative">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4 text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm italic mb-6 leading-relaxed">
+                        "Fasilitas laboratorium dan bimbingan debat bahasa Inggrisnya top banget! Saya berhasil lolos beasiswa penuh studi ke National University of Singapore."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-300 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Alumni NUS">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Kevin Pratama</h4>
+                            <p class="text-xs text-slate-500">Alumni 2023 - NUS Singapore</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-gold-400 font-bold text-xs uppercase tracking-widest bg-white/10 px-3 py-1 rounded-full">Hubungi Kami</span>
+                        <h2 class="text-3xl font-extrabold text-white mt-3">Mari Terhubung Dengan SMA Garuda Nusantara</h2>
+                        <p class="text-slate-400 text-sm mt-2">Tim sekretariat kami siap membantu menjawab pertanyaan seputar pendaftaran, program sekolah, dan kunjungan kampus.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Alamat Kampus</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Jl. Pendidikan No. 45, Cilandak, Jakarta Selatan, DKI Jakarta 12430</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Telepon & WhatsApp</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Sekretariat: (021) 7892-1043</p>
+                                <p class="text-xs text-slate-400">Hotline PPDB: +62 812-3456-7890</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Jam Operasional Layanan</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Senin - Jumat: 07.00 - 16.00 WIB</p>
+                                <p class="text-xs text-slate-400">Sabtu: 08.00 - 13.00 WIB</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Form -->
+                <div class="lg:col-span-7 bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl">
+                    <h3 class="text-xl font-bold text-white mb-6">Kirim Pesan / Pertanyaan</h3>
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Lengkap</label>
+                                <input type="text" required placeholder="Siswa / Orang Tua" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Nomor WhatsApp</label>
+                                <input type="tel" required placeholder="0812xxxxxxx" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Alamat Email</label>
+                            <input type="email" required placeholder="nama@email.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Pesan / Topik</label>
+                            <textarea rows="4" required placeholder="Tuliskan pertanyaan Anda seputar pendaftaran, biaya, atau program..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3.5 rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Kirim Pesan Sekarang
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 text-xs border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-slate-800">
+                <div class="col-span-2 md:col-span-1 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white font-bold">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                        </div>
+                        <span class="font-extrabold text-white text-base tracking-tight">SMA GARUDA</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">
+                        Sekolah Menengah Atas berakreditasi A unggulan yang berfokus pada pendidikan sains, teknologi, dan pembentukan karakter bangsa.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#profil" class="hover:text-white transition-colors">Profil Sekolah</a></li>
+                        <li><a href="#program" class="hover:text-white transition-colors">Program Unggulan</a></li>
+                        <li><a href="#fasilitas" class="hover:text-white transition-colors">Fasilitas Kampus</a></li>
+                        <li><a href="#ekstrakulikuler" class="hover:text-white transition-colors">Ekstrakulikuler</a></li>
+                        <li><a href="#berita" class="hover:text-white transition-colors">Berita & Artikel</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-4">Layanan Siswa</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="openPpdbModal()" class="hover:text-white transition-colors">Portal PPDB Online</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">E-Learning & LMS</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Perpustakaan Digital</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Jadwal Kelulusan PTN</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-4">Ikuti Media Sosial</h4>
+                    <div class="flex space-x-3 mb-4">
+                        <a href="#" class="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-instagram text-base"></i></a>
+                        <a href="#" class="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-base"></i></a>
+                        <a href="#" class="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f text-base"></i></a>
+                        <a href="#" class="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-tiktok text-base"></i></a>
+                    </div>
+                    <p class="text-slate-500">Hak Cipta © 2026 SMA Garuda Nusantara. All rights reserved.</p>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-slate-500 text-[11px]">
+                Dirancang untuk portofolio dan demonstrasi desain website sekolah interaktif modern.
+            </div>
+        </div>
+    </footer>
+
+    <div id="ppdbModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closePpdbModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 text-xl font-bold w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100">
+                ✕
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-brand-100 text-brand-600 rounded-2xl mx-auto flex items-center justify-center text-xl font-bold mb-3">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-slate-900">Formulir PPDB Online 2026</h3>
+                <p class="text-xs text-slate-500 mt-1">Isi data calon siswa untuk mendapatkan akun seleksi awal.</p>
+            </div>
+
+            <form onsubmit="handlePpdbSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Calon Siswa</label>
+                    <input type="text" required placeholder="Sesuai ijazah SMP/MTs" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">NISN</label>
+                        <input type="number" required placeholder="10 Digit NISN" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Asal Sekolah (SMP/MTs)</label>
+                        <input type="text" required placeholder="Nama SMP Asal" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pilihan Program Peminatan</label>
+                    <select required class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <option value="">-- Pilih Program --</option>
+                        <option value="stem">Class of STEM & AI</option>
+                        <option value="bilingual">Bilingual Global Class</option>
+                        <option value="leadership">Leadership & Entrepreneur</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Orang Tua / Wali</label>
+                    <input type="tel" required placeholder="0812xxxxxxxx" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start gap-2">
+                    <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
+                    <span>Setelah mendaftar, bukti pendaftaran dan jadwal tes wawancara akan dikirimkan via WhatsApp.</span>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl shadow-lg transition-colors">
+                    Kirim Pendaftaran Sekarang
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="lightboxModal" class="fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4 hidden" onclick="closeLightbox()">
+        <div class="max-w-4xl w-full text-center space-y-4" onclick="event.stopPropagation()">
+            <img id="lightboxImg" src="" class="max-h-[75vh] mx-auto rounded-2xl shadow-2xl object-contain border border-slate-700">
+            <h3 id="lightboxTitle" class="text-xl font-bold text-white"></h3>
+            <button onclick="closeLightbox()" class="bg-white/20 hover:bg-white/30 text-white px-6 py-2 rounded-xl text-xs font-bold backdrop-blur-sm">
+                Tutup Preview
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Drawer Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Visi Misi Tab Switcher
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+            const btnVisi = document.getElementById('btn-visi');
+            const btnMisi = document.getElementById('btn-misi');
+            const btnNilai = document.getElementById('btn-nilai');
+
+            [btnVisi, btnMisi, btnNilai].forEach(btn => {
+                btn.className = "pb-3 text-slate-500 border-b-2 border-transparent hover:text-slate-800";
+            });
+
+            document.getElementById('btn-' + tabName).className = "pb-3 text-brand-600 border-b-2 border-brand-600 font-bold";
+        }
+
+        // Facility Filtering
+        function filterFacility(category) {
+            const items = document.querySelectorAll('.facility-item');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            filterBtns.forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+
+            event.target.classList.remove('bg-slate-100', 'text-slate-600');
+            event.target.classList.add('bg-brand-600', 'text-white');
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // PPDB Modal Logic
+        function openPpdbModal() {
+            document.getElementById('ppdbModal').classList.remove('hidden');
+        }
+
+        function closePpdbModal() {
+            document.getElementById('ppdbModal').classList.add('hidden');
+        }
+
+        function handlePpdbSubmit(e) {
+            e.preventDefault();
+            closePpdbModal();
+            showNotice('Pendaftaran PPDB Berhasil!', 'Terima kasih telah mendaftar. Tim Panitia PPDB SMA Garuda Nusantara akan menghubungi Anda via WhatsApp dalam 1x24 jam.');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showNotice('Pesan Terkirim!', 'Pesan Anda telah berhasil kami terima. Kami akan merespon melalui email/WhatsApp secepatnya.');
+            e.target.reset();
+        }
+
+        // Lightbox Logic
+        function openLightbox(title, imgUrl) {
+            document.getElementById('lightboxTitle').innerText = title;
+            document.getElementById('lightboxImg').src = imgUrl;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+        }
+
+        // Custom Notification Box (Replacing alert)
+        function showNotice(title, message) {
+            const noticeBox = document.createElement('div');
+            noticeBox.className = 'fixed bottom-6 right-6 z-50 bg-slate-900 text-white p-5 rounded-2xl shadow-2xl border border-brand-500 max-w-sm transition-all duration-300 transform translate-y-full';
+            noticeBox.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center text-slate-950 font-bold shrink-0">
+                        ✓
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">${title}</h4>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">${message}</p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(noticeBox);
+
+            setTimeout(() => {
+                noticeBox.classList.remove('translate-y-full');
+            }, 50);
+
+            setTimeout(() => {
+                noticeBox.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => noticeBox.remove(), 300);
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
